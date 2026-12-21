@@ -51,14 +51,16 @@ object ScultaRunner {
         pngFile.delete()
         inputFile.writeText(sourceCode, Charsets.UTF_8)
 
-        val command = listOf(
+                val command = listOf(
             binary.absolutePath,
             "eval",
             if (strict) "--strict" else "--no-strict",
+            "--scene",
             "--out", glbFile.absolutePath,
             "--render", pngFile.absolutePath,
             inputFile.absolutePath
         )
+
 
         try {
             val process = ProcessBuilder(command)
